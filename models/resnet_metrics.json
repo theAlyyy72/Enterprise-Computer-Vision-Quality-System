@@ -1,0 +1,5 @@
+{
+  "model": "resnet",
+  "best_val_acc": 1.0,
+  "test_macro_f1": 1.0
+}
