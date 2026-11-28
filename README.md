@@ -26,6 +26,25 @@ python src/train.py cnn 15
 python src/train.py resnet 8
 ```
 
+## Phase 2A: Decision layer and API
+
+The data contains only defective samples, so the decision layer uses confidence thresholds:
+FAIL (confident defect, auto-reject) or REVIEW (low confidence, check).
+
+| threshold | CNN auto-decision / wrong | ResNet18 auto-decided / wrong |
+|---|---|---|
+| 0.50 | 99 % / 13 | 100% / 0 |
+| 0.80 | 87 % / 1 | 99% / 0 |
+| 0.90 | 77 % / 0 | 99% / 0 |
+| 0.99 | 51 % / 0 | 93% / 0 |
+
+A better model reduces human review workload at the same error rate. The API uses a 0.90 threshold.
+
+```bash
+python src/decision.py resnet
+uvicorn api:app --app-dir src
+```
+
 ## Roadmap
 
 - Phase 2: object detection and decision layer
