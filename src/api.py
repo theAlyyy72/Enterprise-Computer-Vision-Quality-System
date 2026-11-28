@@ -20,10 +20,10 @@ app = FastAPI(title="CV Quality API")
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
     img = Image.open(io.BytesIO(await file.read())).convert("RGB")
-    start = time.pref_counter()
+    start = time.perf_counter()
     with torch.no_grad():
         prob = model(tf(img).unsqueeze(0).to(device)).softmax(1)[0].cpu()
-    latency_ms = (time.pref_counter() - start) * 1000
+    latency_ms = (time.perf_counter() - start) * 1000
     conf, idx = prob.max(0)
     return {
         "defect": classes[int(idx)],
