@@ -45,6 +45,18 @@ python src/decision.py resnet
 uvicorn api:app --app-dir src
 ```
 
+## Phase 2B: Object detection 
+
+- Models: Faster R-CNN (MobileNetV3-Large FPN, COCO-pretrained), 320 px input
+- Data: NEU-DET Pascal VOC annotation (1,439 train / 360 validation images)
+- Training: 12 epochs, SGD with a step learning-rate schedule, best checkpoint kept
+- Metric: image-level hit rate (a confident box with the correct class and IoU >= 0.5): 0.94 on validation
+
+Limitations: this is not COCO MAP and the checkpoint was selected on the same validation set, so the figure is slightly optimistic.
+```bash
+python src/detect.py 12
+```
+
 ## Roadmap
 
 - Phase 2: object detection and decision layer
