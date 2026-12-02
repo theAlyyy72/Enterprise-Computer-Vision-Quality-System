@@ -1,0 +1,28 @@
+[
+  {
+    "model": "cnn",
+    "version": "v1",
+    "registered": "2026-12-03",
+    "git_commit": "f32ae7f",
+    "weights_sha256": "aae95345a671",
+    "metrics": {
+      "model": "cnn",
+      "best_val_acc": 0.9629629629629629,
+      "test_macro_f1": 0.9450257968115975
+    },
+    "note": "Baseline CNN from scratch, 15 epochs"
+  },
+  {
+    "model": "resnet",
+    "version": "v1",
+    "registered": "2026-12-03",
+    "git_commit": "f32ae7f",
+    "weights_sha256": "a9db4316be15",
+    "metrics": {
+      "model": "resnet",
+      "best_val_acc": 1.0,
+      "test_macro_f1": 1.0
+    },
+    "note": "ResNet18 transfer learning, 8 epochs"
+  }
+]
