@@ -87,6 +87,46 @@ python src/benchmark.py
 python src/drift.py
 ```
 
+## Phase 4: Cloud deployment and monitoring (AWS)
+
+- Deployment: ResNet18 on SageMaker Serverless Inference (PyTorch 2.6 CPU container, 3 GB memory), packaged by `src/cloud.py` with a custom handler in `src/sm_inference.py`.
+- Monitoring: `src/monitor.py` publishes the REVIEW rate and mean confidence as CloudWatch custom metrics, raises an alarm when more than 30% of images need human review, and builds a CloudWatch dashboard.
+
+Edge vs cloud latency (single image):
+
+| Where | Latency |
+|---|---|
+| Edge (M3 laptop, PyTorch CPU) | 7.8 ms mean |
+| Edge (M3 laptop, PyTorch MPS) | 5.5 ms mean |
+| Cloud, client side (Sydney region, includes internet round trip) | 509 ms mean, 577 ms p95 |
+| Cloud, cold start | 5.4 s |
+| Cloud, server side (CloudWatch) | ModelLatency 143 ms, OverheadLatency 175 ms (averages) |
+
+Drift detection on the live endpoint (40 validation images per run):
+
+| Traffic | REVIEW rate | Mean confidence | Alarm |
+|---|---|---|---|
+| normal | 0.00 | 0.996 | OK |
+| blurred | 0.85 | 0.673 | ALARM |
+
+![CloudWatch dashboard](docs/dashboard.png)
+
+Takeaways:
+- Per-item decisions on a production line belong on the edge. The cloud is for the model registry, retraining, monitoring and dashboards.
+- Serverless inference has no idle cost, but a cold start of several seconds makes it unsuitable for a latency-critical path.
+
+Limitations: CloudWatch averages include cold-start outliers, client-side latency includes the network path from a home connection, and the alarm changes state but sends no notification yet.
+
+```bash
+python src/cloud.py deploy
+python src/cloud.py test <image.jpg>
+python src/monitor.py alarm
+python src/monitor.py dashboard
+# remove everything when finished
+python src/cloud.py teardown
+python src/monitor.py cleanup
+```
+
 ## Roadmap
 
 - Phase 2: object detection and decision layer
