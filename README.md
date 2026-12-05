@@ -33,6 +33,7 @@ flowchart LR
 - `src/detect.py`: object detection
 - `src/registry.py`, `benchmark.py`, `drift.py`: versioning, latency benchmark, drift test
 - `src/sm_inference.py`, `cloud.py`, `monitor.py`: SageMaker deployment and CloudWatch monitoring
+- `dashboard/`⁠: React (Vite) dashboard for live inspection, model registry and AWS measurements
 
 
 ## Phase 1: Vision Core (classification)
@@ -142,8 +143,6 @@ Drift detection on the live endpoint (40 validation images per run):
 | normal | 0.00 | 0.996 | OK |
 | blurred | 0.85 | 0.673 | ALARM |
 
-![CloudWatch dashboard](/Users/alysayyed/Desktop/doc:dashboard.png)
-
 Takeaways:
 - Per-item decisions on a production line belong on the edge. The cloud is for the model registry, retraining, monitoring and dashboards.
 - Serverless inference has no idle cost, but a cold start of several seconds makes it unsuitable for a latency-critical path.
@@ -173,4 +172,4 @@ cd dashboard && npm install && npm run dev
 ## Roadmap
 
 - Phases 1-4 complete
-- Possible next steps: SNS notifications for the alarms, COCO-style MAP evaluation for the detector, a defect-free class for PASS/FAIL decisions
+- Possible next steps: SNS notifications for the alarms, COCO-style mAP evaluation for the detector, a defect-free class for PASS/FAIL decisions

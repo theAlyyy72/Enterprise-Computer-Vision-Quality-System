@@ -18,12 +18,12 @@ export default function AwsMonitoring() {
         <p>Recorded measurements from the SageMaker deployment (December 2026)</p>
       </header>
 
-      <section className="card">
-        <h2>CloudWatch dashboard</h2>
-        <img className="shot" src="/cloudwatch-dashboard.png" alt="CloudWatch dashboard" />
+     <section className="card">
+        <h2>About these numbers</h2>
         <p className="muted">
-          The endpoint was torn down after testing to avoid cost, so these figures and the screenshot
-          are a snapshot, not live data. Redeploy with <code>python src/cloud.py deploy</code>.
+          The SageMaker endpoint and its CloudWatch dashboard were torn down after testing to avoid cost,
+          so everything below is a recorded measurement from the deployment, not live data. Redeploy with{" "}
+          <code>python src/cloud.py deploy</code> and <code>python src/monitor.py dashboard</code>.
         </p>
       </section>
 
