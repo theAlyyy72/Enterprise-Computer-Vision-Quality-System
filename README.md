@@ -109,7 +109,7 @@ Drift detection on the live endpoint (40 validation images per run):
 | normal | 0.00 | 0.996 | OK |
 | blurred | 0.85 | 0.673 | ALARM |
 
-![CloudWatch dashboard](docs/dashboard.png)
+![CloudWatch dashboard](/Users/alysayyed/Desktop/doc:dashboard.png)
 
 Takeaways:
 - Per-item decisions on a production line belong on the edge. The cloud is for the model registry, retraining, monitoring and dashboards.
@@ -129,6 +129,5 @@ python src/monitor.py cleanup
 
 ## Roadmap
 
-- Phase 2: object detection and decision layer
-- Phase 3: model versioning, edge vs cloud benchmark, drift monitoring
-- Phase 4: SageMaker, CloudWatch, dashboard
+- Phases 1-4 complete
+- Possible next steps: SNS notifications for the alarms, COCO-style MAP evaluation for the detector, a defect-free class for PASS/FAIL decisions
