@@ -1,6 +1,8 @@
 import io
 import time
 import torch
+import json 
+from pathlib import Path
 from fastapi import FastAPI, File, UploadFile
 from PIL import Image
 from data import transforms, list_samples
@@ -24,6 +26,10 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+@app.get("/models")
+def model_registry():
+    path = Path("models/registry.json")
+    return json.loads(path.read_text()) if path.exists() else []
 
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):

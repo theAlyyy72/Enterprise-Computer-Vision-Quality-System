@@ -159,6 +159,16 @@ python src/monitor.py dashboard
 python src/cloud.py teardown
 python src/monitor.py cleanup
 ```
+## Dashboard
+
+A React (Vite) dashboard on top of the FastAPI service: live image inspection, confidence trend, model registry and recorded AWS measurements. All inspection metrics come from real requests, nothing is mocked.
+
+![Dashboard](docs/ui-dashboard.png)
+
+```bash
+uvicorn api:app --app-dir src
+cd dashboard && npm install && npm run dev
+```
 
 ## Roadmap
 

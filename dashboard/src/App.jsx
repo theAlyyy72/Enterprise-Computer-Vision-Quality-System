@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import Models from "./Models.jsx";
+import AwsMonitoring from "./AwsMonitoring.jsx";
 
 const API = "http://127.0.0.1:8000";
 const THRESHOLD = 0.9;
@@ -42,6 +44,7 @@ function TrendChart({ items }) {
 }
 
 export default function App() {
+  const [page, setPage] = useState("dashboard");
   const [history, setHistory] = useState(loadHistory);
   const [last, setLast] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -105,12 +108,11 @@ export default function App() {
           <div><strong>Vision Quality</strong><small>Defect inspection</small></div>
         </div>
         <nav>
-          <div className="navitem active">Dashboard</div>
-          <div className="navitem">Live Inspection</div>
-          <div className="navitem">Analytics</div>
-          <div className="navitem">Model Management</div>
-          <div className="navitem">AWS Monitoring</div>
-          <div className="navitem">Settings</div>
+          {[["dashboard", "Dashboard"], ["models", "Model Management"], ["aws", "AWS Monitoring"]].map(([id, name]) => (
+            <div key={id} className={`navitem ${page === id ? "active" : ""}`} onClick={() => setPage(id)}>
+              {name}
+            </div>
+          ))}
         </nav>
         <div className={`status ${online ? "ok" : "down"}`}>
           <span className="dot" /> API {online ? "online" : "offline"}
@@ -118,6 +120,7 @@ export default function App() {
       </aside>
 
       <main>
+        {page === "models" ? <Models api={API} /> : page === "aws" ? <AwsMonitoring /> : (<>
         <header>
           <h1>Quality inspection overview</h1>
           <p>Steel surface defects: ResNet18 classifier with a confidence-based decision layer</p>
@@ -180,6 +183,7 @@ export default function App() {
             ))}
           </ul>
         </section>
+        </>)}
       </main>
     </div>
   );
