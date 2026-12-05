@@ -1,6 +1,39 @@
 # Enterprise Computer Vision Quality System
 
-Automated surface-defect inspection: Camera -> Image Pipeline -> CV Models -> Defect Detection -> Decision -> Dashboard.
+Automated surface-defect inspection for steel: image classification, defect localization, a confidence-based decision layer, edge and cloud inference, and drift monitoring. Built with PyTorch and AWS.
+
+```mermaid
+flowchart LR
+    A[Image] --> B[Preprocessing]
+    B --> C[ResNet18 classifier]
+    C --> D{Confidence >= 0.90}
+    D -->|yes| E[FAIL with defect class]
+    D -->|no| F[REVIEW by human]
+    B --> G[Faster R-CNN defect localization]
+    E --> H[CloudWatch metrics and alarm]
+    F --> H
+    H --> I[Dashboard]
+```
+
+## Key results
+
+| Area | Result |
+|---|---|
+| Classification | ResNet18 transfer learning: 1.00 test accuracy vs 0.94 for a scratch CNN |
+| Decision layer | At a 0.90 threshold the CNN auto-decides 77% of images with 0 wrong; ResNet18 auto-decides 99% |
+| Detection | Faster R-CNN, 0.94 image-level hit rate (not COCO mAP) |
+| Edge latency | 5.5 ms (MPS), 7.8 ms (CPU) |
+| Cloud latency | 509 ms client side, 5.4 s cold start (SageMaker Serverless) |
+| Drift | Blur raised the REVIEW rate from 0.01 to 0.85 and triggered a CloudWatch alarm |
+
+## Repository layout
+
+- `src/data.py`, `models.py`, `train.py`: data pipeline, models, training
+- `src/decision.py`, `api.py`: confidence thresholds and the FastAPI service
+- `src/detect.py`: object detection
+- `src/registry.py`, `benchmark.py`, `drift.py`: versioning, latency benchmark, drift test
+- `src/sm_inference.py`, `cloud.py`, `monitor.py`: SageMaker deployment and CloudWatch monitoring
+
 
 ## Phase 1: Vision Core (classification)
 
