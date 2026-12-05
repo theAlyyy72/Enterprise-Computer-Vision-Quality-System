@@ -5,6 +5,7 @@ from fastapi import FastAPI, File, UploadFile
 from PIL import Image
 from data import transforms, list_samples
 from models import resnet18_tl
+from fastapi.middleware.cors import CORSMiddleware
 
 CONF_THRESHOLD = 0.90 # below this, the image is send to human review
 device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
@@ -15,6 +16,13 @@ model.load_state_dict(torch.load("models/resnet.pt", map_location=device))
 model.eval()
 tf = transforms(train=False)
 app = FastAPI(title="CV Quality API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.post("/predict")
